@@ -108,7 +108,7 @@ En el panel de control de XAMPP enciende **Apache** y **MySQL**. Los dos deben q
 2. Pestaña **Importar** → elige `database/schema.sql` → **Importar**. Crea la base `malafama_games` con sus 15 tablas (si ya existía, la borra y la vuelve a crear).
 3. Selecciona la base `malafama_games` → **Importar** → elige `database/seed.sql` → **Importar**. Carga los juegos, usuarios y ventas de prueba.
 
-El orden importa: primero `schema.sql` y después `seed.sql`. Más detalle en [`database/INSTRUCCIONES.md`](database/INSTRUCCIONES.md).
+El orden importa: primero `schema.sql` y después `seed.sql`. El `seed.sql` ya trae los tráileres de YouTube y recorre las fechas de las ventas de ejemplo para que la última sea de ayer (así el dashboard siempre muestra datos del mes). Si tu base ya estaba cargada y solo quieres agregar los tráileres, importa `database/trailers.sql`. Más detalle en [`database/INSTRUCCIONES.md`](database/INSTRUCCIONES.md).
 
 ### 4. Configurar el archivo `.env`
 
@@ -229,6 +229,45 @@ Los parámetros, cuerpos y respuestas de cada endpoint están en [`docs/api.md`]
 - Credenciales en `.env`, protegido por `.htaccess` y fuera de Git.
 - Cuentas desactivadas no pueden iniciar sesión.
 
-## Capturas
+## La tienda
 
-_(Agregar capturas de: inicio, catálogo, ficha, carrito, pago, pedido, dashboard, reportes, CRUD de juegos, historial.)_
+| Sección | Qué hace |
+|---|---|
+| **Inicio** (`index.php`) | Portada animada con GSAP, juegos destacados, ofertas, preventas con contador y colecciones. |
+| **Catálogo** (`catalogo.php`) | Buscador y filtros por género, formato (físico o digital), precio, novedades y calificación, con paginación. |
+| **Ficha del juego** (`juego.php`) | Sinopsis, tráiler de YouTube, capturas, idiomas, si requiere internet, versiones (Estándar, Deluxe, Ultimate) y existencias (disponible, pocas unidades, agotado o preventa). |
+| **Carrito y pago** (`carrito.php`, `checkout.php`) | Máximo 5 piezas por producto, pago simulado con tarjeta, PayPal, Mercado Pago u OXXO Pay, uso de puntos y confirmación antes de pagar. |
+| **Pedido** (`pedido.php`) | Folio `MF-AAAA-000000`, seguimiento del envío, IVA desglosado, puntos ganados y códigos digitales. |
+| **Panel del cliente** (`cuenta.php`) | Historial de pedidos, envíos, códigos digitales, puntos, lista de deseos y datos de la cuenta. |
+| **Otras páginas** | Tarjetas PSN, lista de deseos, reseñas, opiniones de la tienda, Términos, Devoluciones y Aviso de Privacidad. |
+
+| | |
+|---|---|
+| ![Inicio](docs/capturas/01-inicio.webp) Inicio | ![Catálogo](docs/capturas/02-catalogo.webp) Catálogo con filtros |
+| ![Ficha](docs/capturas/03-ficha.webp) Ficha del juego | ![Carrito](docs/capturas/04-carrito.webp) Carrito |
+| ![Confirmar pago](docs/capturas/05-confirmar-pago.webp) Confirmación del pago | ![Aviso](docs/capturas/06-aviso-escolar.webp) Aviso de proyecto escolar |
+| ![Pedido](docs/capturas/07-pedido.webp) Pedido confirmado | ![Panel del cliente](docs/capturas/08-panel-cliente.webp) Panel del cliente |
+
+## Paneles de administración
+
+Se entra en `admin.php`. Cada rol ve solo las secciones que su permiso le permite (ver **Roles y permisos**).
+
+| Sección | Administrador | Empleado | Qué hace |
+|---|:---:|:---:|---|
+| Dashboard | ✅ | ✅ | Ventas y pedidos del mes, por enviar, clientes, gráficas de ventas, géneros y métodos de pago, y **alerta de existencias bajas** (también como número junto a Inventario en el menú). |
+| Pedidos | ✅ | ✅ | Avanza el envío (pagado → preparando → enviado → entregado). Solo el administrador cancela. |
+| Juegos | ✅ | — | Alta, edición y baja de juegos con sus versiones y formatos; el tráiler acepta el enlace completo de YouTube. |
+| Géneros | ✅ | — | CRUD de géneros. |
+| Inventario | ✅ | ✅ | Ajustes de existencias con su motivo y filtro de existencias bajas. |
+| Usuarios | ✅ | — | Alta, edición, roles y desactivación de cuentas. |
+| Tarjetas PSN | ✅ | — | Montos y existencias de tarjetas. |
+| Reportes | ✅ | ✅ | Ventas por periodo, juegos más vendidos e inventario, con descarga en CSV. |
+| Historial | ✅ | — | Quién hizo cada cambio, cuándo y qué valores tenía antes y después. |
+
+| | |
+|---|---|
+| ![Dashboard](docs/capturas/09-dashboard.webp) Dashboard del administrador | ![Pedidos](docs/capturas/10-pedidos.webp) Pedidos |
+| ![Juegos](docs/capturas/11-juegos.webp) CRUD de juegos | ![Editar juego](docs/capturas/12-editar-juego.webp) Editar juego |
+| ![Inventario](docs/capturas/13-inventario.webp) Inventario | ![Reportes](docs/capturas/14-reportes.webp) Reportes |
+| ![Historial](docs/capturas/15-historial.webp) Historial | ![Usuarios](docs/capturas/16-usuarios.webp) Usuarios |
+| ![Panel del empleado](docs/capturas/17-panel-empleado.webp) Panel del empleado | ![Celular](docs/capturas/18-movil-inicio.webp) Vista en celular |
