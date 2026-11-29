@@ -2,8 +2,14 @@
 #  Mala Fama Games — configuración de Apache (un solo archivo)
 # ---------------------------------------------------------------
 
-# 1) API REST: toda ruta /api/... llega al enrutador de la API
 RewriteEngine On
+
+# 0) En el servidor (no en localhost) todo se abre con HTTPS
+RewriteCond %{HTTPS} off
+RewriteCond %{HTTP_HOST} !^(localhost|127\.0\.0\.1)(:\d+)?$ [NC]
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# 1) API REST: toda ruta /api/... llega al enrutador de la API
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteRule ^api/(.*)$ api/enrutador.php?ruta=$1 [QSA,L]
 
