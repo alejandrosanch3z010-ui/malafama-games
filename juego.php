@@ -131,7 +131,7 @@ require 'includes/header.php';
         <h2>Tráiler</h2>
         <?php if ($juego['trailer_youtube']): ?>
             <div class="video">
-                <iframe src="https://www.youtube-nocookie.com/embed/<?= e($juego['trailer_youtube']) ?>?rel=0" title="Tráiler de <?= e($juego['titulo']) ?>" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>
+                <iframe src="https://www.youtube.com/embed/<?= e($juego['trailer_youtube']) ?>?rel=0&amp;playsinline=1" title="Tráiler de <?= e($juego['titulo']) ?>" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>
             </div>
             <p class="ayuda-trailer">¿No se reproduce? <a href="https://www.youtube.com/watch?v=<?= e($juego['trailer_youtube']) ?>" target="_blank" rel="noopener">Ver el tráiler en YouTube ↗</a></p>
         <?php else: ?>
