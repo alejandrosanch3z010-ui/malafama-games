@@ -28,10 +28,12 @@ async function api(ruta, { metodo = "GET", datos = null, flash = false } = {}) {
     return json;
 }
 
-// Aviso flotante (éxito o error)
+// Aviso flotante (éxito o error). Si hay una ventana abierta se muestra encima de ella.
 function avisar(texto, tipo = "ok") {
     const aviso = document.getElementById("aviso");
     if (!aviso) return;
+    const abierta = document.querySelector("dialog[open]");
+    if (aviso.parentElement !== (abierta || document.body)) (abierta || document.body).appendChild(aviso);
     aviso.textContent = texto;
     aviso.dataset.tipo = tipo;
     aviso.hidden = false;
@@ -39,7 +41,27 @@ function avisar(texto, tipo = "ok") {
     avisar.t = setTimeout(() => { aviso.hidden = true; }, 3200);
 }
 
-// Muestra los errores de validación debajo de cada campo
+// Ventana de confirmación con el diseño de la tienda (reemplaza a confirm() del navegador).
+// Devuelve una promesa: true si la persona acepta.
+function confirmar(texto, { aceptar = "Sí, continuar", cancelar = "Cancelar", titulo = "Confirmar" } = {}) {
+    return new Promise(resolver => {
+        const d = document.createElement("dialog");
+        d.className = "confirmacion";
+        d.setAttribute("aria-labelledby", "confirmacion-titulo");
+        d.innerHTML = `<h2 id="confirmacion-titulo">${esc(titulo)}</h2><p>${esc(texto)}</p>
+            <div class="confirmacion-botones"><button type="button" class="btn btn-secundario" data-r="0">${esc(cancelar)}</button>
+            <button type="button" class="btn" data-r="1">${esc(aceptar)}</button></div>`;
+        const cerrar = r => { d.close(); d.remove(); resolver(r); };
+        d.addEventListener("click", e => { const b = e.target.closest("[data-r]"); if (b) cerrar(b.dataset.r === "1"); else if (e.target === d) cerrar(false); });
+        d.addEventListener("cancel", e => { e.preventDefault(); cerrar(false); });
+        document.body.appendChild(d);
+        d.showModal();
+        d.querySelector('[data-r="1"]').focus();
+    });
+}
+
+// Muestra los errores de validación debajo de cada campo.
+// Los errores generales (sin campo) van en [data-errores] o al inicio del formulario, sin mover el diseño.
 function mostrarErrores(form, campos = {}) {
     form.querySelectorAll(".error-api").forEach(e => e.remove());
     form.querySelectorAll("[aria-invalid]").forEach(e => e.removeAttribute("aria-invalid"));
@@ -52,7 +74,10 @@ function mostrarErrores(form, campos = {}) {
             (input.closest("label") || input.parentElement).appendChild(msg);
             primero = primero || input;
         } else {
-            form.prepend(Object.assign(msg, { className: "alerta error-api" }));
+            const caja = form.querySelector("[data-errores]") || form.querySelector(".modal-cuerpo");
+            Object.assign(msg, { className: "alerta error-api errores-form", role: "alert" });
+            caja ? caja.prepend(msg) : form.prepend(msg);
+            if (!primero) msg.scrollIntoView({ behavior: "smooth", block: "center" });
         }
     }
     primero?.focus();
@@ -73,7 +98,7 @@ document.addEventListener("submit", async e => {
     if (!form) return;
     e.preventDefault();
     const boton = e.submitter;
-    if (form.dataset.confirmar && !confirm(form.dataset.confirmar)) return;
+    if (form.dataset.confirmar && !(await confirmar(form.dataset.confirmar, { aceptar: form.dataset.aceptar || "Sí, continuar" }))) return;
     if (form.dataset.validar === "html" && !form.reportValidity()) return;
 
     const exito = form.dataset.exito || "recargar";

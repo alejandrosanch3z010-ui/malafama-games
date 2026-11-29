@@ -32,7 +32,7 @@
 </footer>
 
 <div class="aviso-flotante" id="aviso" role="status" hidden></div>
-<script src="js/api.js?v=2"></script>
+<script src="js/api.js?v=3"></script>
 <script src="js/vendor/gsap.min.js"></script>
 <script src="js/vendor/Flip.min.js"></script>
 <script src="js/vendor/DrawSVGPlugin.min.js"></script>

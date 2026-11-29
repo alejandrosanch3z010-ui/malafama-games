@@ -42,7 +42,7 @@ require 'includes/header.php';
     <div class="pagina-cabecera"><?= letreroNeon('Pago', 'morado') ?></div>
     <?php if (isset($errores['pago'])): ?><p class="alerta" role="alert"><?= e($errores['pago']) ?></p><?php endif; ?>
 
-    <form method="post" class="compra-grid" novalidate data-api="pedidos" data-metodo="POST" data-confirmar="¿Confirmas el pago de tu pedido?">
+    <form method="post" class="compra-grid" novalidate data-api="pedidos" data-metodo="POST" data-confirmar="¿Confirmas el pago de tu pedido? Se cobrará el total que aparece en el resumen." data-aceptar="Sí, pagar">
         <?= campoCsrf() ?>
         <div class="pasos">
             <?php if ($tot['hay_fisico']): ?>
@@ -64,6 +64,7 @@ require 'includes/header.php';
 
             <section class="caja-form">
                 <h2><?= $tot['hay_fisico'] ? '2.' : '1.' ?> Método de pago</h2>
+                <div data-errores></div>
                 <?= err($errores, 'metodo') ?>
                 <div class="metodos-pago">
                     <?php foreach (['tarjeta' => '💳', 'paypal' => '🅿️', 'mercadopago' => '🤝', 'oxxo' => '🏪'] as $m => $icono): ?>
