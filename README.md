@@ -7,7 +7,7 @@ Tienda en línea de videojuegos de **PlayStation 5** (físicos, digitales y tarj
 - **Institución:** Instituto Tecnológico Superior de Irapuato (ITESI) · Ingeniería en Informática
 - **Equipo:** Mala Fama Crew
 - **Tipo de proyecto:** Punto de Venta Personalizado (Proyecto 6)
-- **Sistema publicado:** https://malafamacrew.com _(actualizar con el subdominio final)_
+- **Sistema publicado:** https://games.malafamacrew.com
 - **Repositorio:** https://github.com/alejandrosanch3z010-ui/malafama-games
 
 ## Integrantes
@@ -127,6 +127,17 @@ En la carpeta del proyecto, copia `.env.example` y renombra la copia a `.env`. C
 | La base aparece vacía | Falta importar `seed.sql`, o se importó antes que `schema.sql`. |
 | La API responde 404 | Revisa que el archivo `.htaccess` esté en la carpeta y que Apache tenga activo `mod_rewrite`. |
 | Apache no enciende | Otro programa usa el puerto 80; ciérralo o cambia el puerto en XAMPP.
+
+## Publicación en Hostinger
+
+El sistema está publicado en **https://games.malafamacrew.com** (subdominio de `malafamacrew.com` en Hostinger).
+
+1. **Subdominio:** hPanel → Dominios → Subdominios → crear `games`. Su carpeta queda en `public_html/games`.
+2. **SSL:** hPanel → Seguridad → SSL: instalar el certificado gratuito para `games.malafamacrew.com`. El `.htaccess` manda todo a HTTPS (menos en `localhost`).
+3. **Base de datos:** hPanel → Bases de datos → MySQL: crear la base y su usuario (Hostinger les pone un prefijo, por ejemplo `u123456789_mfgames`). En phpMyAdmin, entrar a esa base e importar **`database/hostinger.sql`**, que ya trae las tablas y los datos de prueba (Hostinger no permite `CREATE DATABASE`).
+4. **Archivos:** subir a `public_html/games` todo el proyecto **menos** `.git/`, `database/`, `docs/`, `.vscode/` y el `.env` de la computadora.
+5. **`.env` del servidor:** en `public_html/games` crear un `.env` (copia de `.env.example`) con los datos de la base de Hostinger y `APP_ENV=production`. Nunca se sube a Git.
+6. **Probar:** abrir el sitio, iniciar sesión con los usuarios de prueba y revisar que `https://games.malafamacrew.com/.env` responda **403**.
 
 ## Variables de entorno
 
