@@ -82,6 +82,10 @@ function juegoCompleto($id, $incluirInactivos = false) {
 
 // Guarda juego + ediciones (crear o actualizar) dentro de una transacción
 function guardarJuego(array $d, $id = null) {
+    // El tráiler acepta el enlace completo de YouTube o solo el ID; se guarda solo el ID
+    $video = idYoutube($d['trailer_youtube'] ?? '');
+    if ($video === false) fallar(422, 'Revisa los datos marcados.', ['trailer_youtube' => 'Pega el enlace de YouTube del tráiler (por ejemplo https://www.youtube.com/watch?v=...).']);
+    $d['trailer_youtube'] = $video;
     validar($d, reglasJuego());
     validarEdiciones($d['ediciones'] ?? null);
     $st = db()->prepare('SELECT activo FROM generos WHERE id = ?');

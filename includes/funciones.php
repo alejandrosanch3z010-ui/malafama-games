@@ -19,6 +19,16 @@ function fechaLarga($fecha) {
     return date('j', $t) . ' de ' . $meses[date('n', $t) - 1] . ' de ' . date('Y', $t);
 }
 
+// Saca el ID de 11 caracteres de un enlace de YouTube (watch?v=, youtu.be/, embed/, shorts/) o lo deja si ya es un ID.
+// Devuelve null si está vacío y false si no se reconoce.
+function idYoutube($valor) {
+    $valor = trim((string)$valor);
+    if ($valor === '') return null;
+    if (preg_match('/^[A-Za-z0-9_-]{11}$/', $valor)) return $valor;
+    if (preg_match('~(?:youtube(?:-nocookie)?\.com/(?:watch\?(?:.*&)?v=|embed/|shorts/|live/)|youtu\.be/)([A-Za-z0-9_-]{11})~', $valor, $m)) return $m[1];
+    return false;
+}
+
 function esPreventa($fecha) {
     return $fecha > date('Y-m-d');
 }
