@@ -80,7 +80,7 @@ Content-Type: application/json
 | DELETE | `/juegos/{id}` | — | Baja lógica | 200, 403, 404, 409 | Administrador |
 | PATCH | `/ediciones/{id}` | `{ stock, nota? }` y/o `{ precio, precio_oferta }` | — | 200, 403, 404, 422 | Admin/empleado (precios solo admin) |
 
-Campos del juego: `titulo, genero_id, sinopsis (mín. 20), fecha_lanzamiento (AAAA-MM-DD), desarrollador, clasificacion (E, E10+, T, M, RP), voces, subtitulos, requiere_internet, nota_internet?, trailer_youtube?, portada?`.
+Campos del juego: `titulo, genero_id, sinopsis (mín. 20), fecha_lanzamiento (AAAA-MM-DD), desarrollador, clasificacion (E, E10+, T, M, RP), voces, subtitulos, requiere_internet, nota_internet?, trailer_youtube?, portada?`. `trailer_youtube` acepta el enlace completo de YouTube (`watch?v=`, `youtu.be/`, `shorts/`) o solo el ID de 11 caracteres; se guarda solo el ID y un enlace que no sea de YouTube responde 422.
 
 ## Reseñas
 

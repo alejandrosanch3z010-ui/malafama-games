@@ -7,7 +7,9 @@ require_once __DIR__ . '/db.php';
 if (!headers_sent()) header('Cache-Control: no-store, no-cache, must-revalidate');
 
 if (session_status() === PHP_SESSION_NONE) {
-    session_set_cookie_params(['httponly' => true, 'samesite' => 'Lax']);
+    // Con HTTPS (Hostinger) la cookie de sesión solo viaja cifrada
+    $https = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') || ($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https';
+    session_set_cookie_params(['httponly' => true, 'samesite' => 'Lax', 'secure' => $https]);
     session_start();
 }
 // Se prepara todo lo que se lee de la sesión y, en las páginas normales (GET), se libera enseguida.
