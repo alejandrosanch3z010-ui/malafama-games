@@ -64,7 +64,7 @@
 
     // Confirmación + petición + aviso
     async function accion(texto, ruta, metodo, datos, luego) {
-        if (texto && !confirm(texto)) return;
+        if (texto && !(await confirmar(texto))) return;
         try {
             const r = await api(ruta, { metodo, datos });
             avisar(r.mensaje || "Listo.");
@@ -131,7 +131,15 @@
             const { datos: d } = await api("dashboard");
             const t = d.tarjetas;
             const cambio = t.ventas_mes_anterior ? Math.round((t.ventas_mes / t.ventas_mes_anterior - 1) * 100) : null;
+            const bajos = d.stock_bajo;
+            const agotados = bajos.filter(s => s.stock == 0).length;
             cuerpo.innerHTML = `
+                ${bajos.length ? `<div class="alerta-stock" role="alert">
+                    <span class="alerta-stock-icono" aria-hidden="true">⚠</span>
+                    <div><b>${bajos.length} ${bajos.length === 1 ? "producto físico tiene" : "productos físicos tienen"} existencias bajas${agotados ? ` (${agotados} ${agotados === 1 ? "agotado" : "agotados"})` : ""}</b>
+                    <p>${bajos.slice(0, 4).map(s => `${esc(s.titulo)} <span class="insignia ${s.stock == 0 ? "agotado" : "pocas"}">${s.stock == 0 ? "Agotado" : s.stock + " pzas"}</span>`).join(" · ")}${bajos.length > 4 ? ` y ${bajos.length - 4} más` : ""}</p></div>
+                    ${P.permisos["inventario.ajustar"] ? '<a class="btn" href="admin.php?s=inventario">Surtir inventario</a>' : ""}
+                </div>` : ""}
                 <div class="kpis">
                     <div class="kpi"><span>Ventas del mes</span><b data-contar="${t.ventas_mes}" data-formato="pesos">${pesos(t.ventas_mes)}</b>${cambio !== null ? `<small class="${cambio >= 0 ? "sube" : "baja"}">${cambio >= 0 ? "▲" : "▼"} ${Math.abs(cambio)}% vs. mes anterior</small>` : ""}</div>
                     <div class="kpi"><span>Pedidos del mes</span><b data-contar="${t.pedidos_mes}">${t.pedidos_mes}</b><small>Ticket promedio ${pesos(t.ticket_promedio)}</small></div>
@@ -252,7 +260,7 @@
                 <label>Fecha de lanzamiento<input type="date" name="fecha_lanzamiento" required value="${esc(j?.fecha_lanzamiento)}"></label>
                 <label>Desarrollador<input name="desarrollador" maxlength="80" required value="${esc(j?.desarrollador)}"></label>
                 <label>Clasificación<select name="clasificacion">${["E", "E10+", "T", "M", "RP"].map(c => `<option ${c === j?.clasificacion ? "selected" : ""}>${c}</option>`).join("")}</select></label>
-                <label>ID del tráiler de YouTube<input name="trailer_youtube" maxlength="20" value="${esc(j?.trailer_youtube)}" placeholder="Lo que va después de v="></label>
+                <label>Tráiler de YouTube<input name="trailer_youtube" maxlength="200" value="${j?.trailer_youtube ? "https://www.youtube.com/watch?v=" + esc(j.trailer_youtube) : ""}" placeholder="Pega el enlace del video (o solo el ID)"></label>
                 <label>Voces<input name="voces" maxlength="120" required value="${esc(j?.voces ?? "Español (Latinoamérica), Inglés")}"></label>
                 <label>Subtítulos<input name="subtitulos" maxlength="120" required value="${esc(j?.subtitulos ?? "Español, Inglés")}"></label>
                 <label>Portada (ruta de la imagen)<input name="portada" maxlength="150" value="${esc(j?.portada)}" placeholder="img/portadas/juego.webp"></label>

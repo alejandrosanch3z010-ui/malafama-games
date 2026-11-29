@@ -28,6 +28,9 @@ $secciones = [
     'historial'  => ['Historial', 'historial.ver', '🕘'],
 ];
 $permitidas = array_filter($secciones, fn($s) => puede($s[1], $u));
+// Juegos físicos con existencias bajas: se avisan en el menú (junto a Inventario)
+$stockBajoMenu = (int)db()->query("SELECT COUNT(*) FROM ediciones e JOIN juegos j ON j.id = e.juego_id
+                                   WHERE j.activo = 1 AND e.formato = 'fisico' AND e.stock <= " . STOCK_BAJO)->fetchColumn();
 $s = isset($permitidas[$_GET['s'] ?? '']) ? $_GET['s'] : 'dashboard';
 if (isset($secciones[$_GET['s'] ?? '']) && !isset($permitidas[$_GET['s']])) {
     flash('Tu rol no tiene acceso a esa sección.', 'error');
@@ -37,7 +40,7 @@ $permisos = [];
 foreach (array_keys(PERMISOS) as $p) $permisos[$p] = puede($p, $u);
 
 $titulo = $secciones[$s][0] . ' · Panel';
-$scriptsExtra = ['js/vendor/chart.umd.js', 'js/admin.js?v=1'];
+$scriptsExtra = ['js/vendor/chart.umd.js', 'js/admin.js?v=2'];
 require 'includes/header.php';
 ?>
 <div class="panel">
@@ -48,7 +51,7 @@ require 'includes/header.php';
         </div>
         <nav>
             <?php foreach ($permitidas as $clave => [$nombre, , $icono]): ?>
-                <a href="admin.php?s=<?= $clave ?>" <?= $clave === $s ? 'class="activo" aria-current="page"' : '' ?>><span aria-hidden="true"><?= $icono ?></span><?= $nombre ?></a>
+                <a href="admin.php?s=<?= $clave ?>" <?= $clave === $s ? 'class="activo" aria-current="page"' : '' ?>><span aria-hidden="true"><?= $icono ?></span><?= $nombre ?><?php if ($clave === 'inventario' && $stockBajoMenu): ?><span class="insignia-menu" title="Existencias bajas"><?= $stockBajoMenu ?><span class="sr-only"> con existencias bajas</span></span><?php endif; ?></a>
             <?php endforeach; ?>
         </nav>
     </aside>

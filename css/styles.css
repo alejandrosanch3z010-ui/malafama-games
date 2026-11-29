@@ -894,3 +894,33 @@ form[data-js] .filtros-acciones button[type=submit] { display: none; }
 .coleccion-portadas .portada.vertical { width: 40%; }
 .banner-arte img.portada { object-position: center 40%; }
 img.portada { background: #11142f; }
+
+/* ---------- Confirmación con el diseño de la tienda (reemplaza a confirm()) ---------- */
+.confirmacion { width: min(420px, 100% - 2rem); padding: 1.5rem; border: 1px solid rgba(255, 63, 164, .45); border-radius: 16px;
+    background: var(--superficie); color: var(--texto); box-shadow: 0 0 0 1px rgba(255, 63, 164, .15), 0 20px 60px rgba(0, 0, 0, .55); }
+.confirmacion::backdrop { background: rgba(5, 6, 20, .75); backdrop-filter: blur(4px); }
+.confirmacion h2 { margin: 0 0 .5rem; font-size: 1.2rem; }
+.confirmacion p { margin: 0 0 1.25rem; color: #d6d9ee; line-height: 1.5; }
+.confirmacion-botones { display: flex; justify-content: flex-end; gap: .6rem; flex-wrap: wrap; }
+.confirmacion[open] { animation: aparecer-confirmacion .18s ease-out; }
+@keyframes aparecer-confirmacion { from { opacity: 0; transform: translateY(8px) scale(.98); } }
+@media (prefers-reduced-motion: reduce) { .confirmacion[open] { animation: none; } }
+
+/* Errores generales de un formulario (p. ej. pago rechazado): ocupan todo el ancho y no mueven el diseño */
+.errores-form { grid-column: 1 / -1; display: flex; gap: .5rem; align-items: flex-start; margin-bottom: .9rem;
+    border: 1px solid rgba(255, 77, 109, .45); }
+.errores-form::before { content: "⚠"; }
+.ayuda-trailer { margin: .6rem 0 0; font-size: .85rem; color: var(--tenue); }
+.ayuda-trailer a { color: var(--n-cian); }
+
+/* Alerta de existencias bajas (dashboard y menú del panel) */
+.alerta-stock { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.2rem; padding: 1rem 1.2rem;
+    border: 1px solid rgba(255, 185, 56, .55); border-left: 5px solid var(--amarillo); border-radius: var(--radio);
+    background: linear-gradient(90deg, rgba(255, 185, 56, .16), rgba(255, 185, 56, .04)); }
+.alerta-stock > div { flex: 1 1 260px; }
+.alerta-stock b { color: #ffd98a; }
+.alerta-stock p { margin: .35rem 0 0; color: #e8e2cc; font-size: .9rem; line-height: 1.8; }
+.alerta-stock-icono { font-size: 1.8rem; color: var(--amarillo); }
+.insignia-menu { margin-left: auto; min-width: 1.4rem; padding: .05rem .45rem; border-radius: 999px; background: var(--amarillo);
+    color: #1a1300; font-size: .75rem; font-weight: 800; text-align: center; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
